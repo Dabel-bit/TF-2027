@@ -4,7 +4,7 @@
 // planes: claves de src/data/planes.js. El horario se toma de src/data/horario.js.
 
 import { PLANES, clavesDe, desde, pesos } from './planes.js'
-import { horarioComoTexto } from './horario.js'
+import { esDeMuestra, horarioComoTexto } from './horario.js'
 
 const GRUPALES = clavesDe('grupal')
 const SEMI = clavesDe('semi')
@@ -13,7 +13,9 @@ const LUGAR = 'en Seminario 176, Providencia, cerca del Metro Parque Bustamante'
 
 const faqHorario = (slug) => ({
   pregunta: '¿Qué días y a qué hora es?',
-  respuesta: `Los horarios son: ${horarioComoTexto(slug)}. Cada bloque dura una hora. Confirma los cupos por WhatsApp antes de venir.`,
+  respuesta: esDeMuestra(slug)
+    ? `El horario está por confirmar. De forma referencial: ${horarioComoTexto(slug)}. Escríbenos por WhatsApp antes de venir.`
+    : `Los horarios son: ${horarioComoTexto(slug)}. Cada bloque dura una hora. Confirma los cupos por WhatsApp antes de venir.`,
 })
 
 export const clases = [
@@ -99,7 +101,7 @@ export const clases = [
     comoEs: ['Practicamos movimientos útiles para el día a día: levantarse de una silla, cargar bolsas, subir escaleras y mantener el equilibrio.', 'Avanzamos con calma y con apoyos cuando hacen falta. Si tienes una condición de salud, consulta antes con tu equipo médico y cuéntanos.'],
     planes: GRUPALES,
     faq: [
-      { pregunta: '¿Qué días y a qué hora es?', respuesta: 'El horario de este grupo se coordina directamente. Escríbenos por WhatsApp y te contamos los días disponibles.' },
+      faqHorario('funcional-senior-70'),
       { pregunta: '¿Hay que tener experiencia o buen estado físico?', respuesta: 'No. Adaptamos cada ejercicio a la persona. Si tienes alguna condición de salud, consulta antes con tu equipo médico.' },
     ],
   },

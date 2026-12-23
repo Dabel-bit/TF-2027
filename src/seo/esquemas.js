@@ -6,7 +6,7 @@
 import { NEGOCIO, SITE_URL } from '../data/negocio.js'
 import { PLANES, pesos, textoSesiones } from '../data/planes.js'
 import { clases } from '../data/clases.js'
-import { horarioDe, termino } from '../data/horario.js'
+import { esDeMuestra, horarioDe, termino } from '../data/horario.js'
 
 const ID_GIMNASIO = `${SITE_URL}/#gimnasio`
 const ID_SITIO = `${SITE_URL}/#sitio`
@@ -104,7 +104,7 @@ const oferta = (clave) => {
 }
 
 export const clase = (c) => {
-  const horario = horarioDe(c.slug)
+  const horario = esDeMuestra(c.slug) ? [] : horarioDe(c.slug)
   return {
     '@type': 'Service',
     '@id': idClase(c),

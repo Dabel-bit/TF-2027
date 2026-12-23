@@ -4,7 +4,7 @@
 import { NEGOCIO, SITE_URL, direccionCompleta } from '../data/negocio.js'
 import { PLANES, VIGENCIA_GRUPALES, clavesDe, pesos, textoSesiones } from '../data/planes.js'
 import { clases } from '../data/clases.js'
-import { horarioComoTexto } from '../data/horario.js'
+import { esDeMuestra, horarioComoTexto } from '../data/horario.js'
 import { equipo } from '../data/equipo.js'
 import { todasLasPreguntas } from '../data/preguntas.js'
 
@@ -30,7 +30,7 @@ export const generarLlmsTxt = () => {
     '## Clases',
     ...clases.map((c) => {
       const horario = horarioComoTexto(c.slug)
-      return `- [${c.nombre}](${SITE_URL}/clases/${c.slug}): ${c.resumen} Nivel: ${c.nivel.toLowerCase()}. ${horario ? `Horario: ${horario}.` : 'Horario: se coordina por WhatsApp.'}`
+      return `- [${c.nombre}](${SITE_URL}/clases/${c.slug}): ${c.resumen} Nivel: ${c.nivel.toLowerCase()}. ${horario ? `Horario${esDeMuestra(c.slug) ? ' por confirmar' : ''}: ${horario}.` : 'Horario: se coordina por WhatsApp.'}`
     }),
     '',
     `## Valores de clases grupales (vigentes hasta el ${VIGENCIA_GRUPALES})`,

@@ -1,6 +1,7 @@
 // Piezas pequeñas que se repiten en varias páginas.
 import { Link } from 'react-router'
 import { enlaceWhatsapp } from '../data/negocio.js'
+import { esDeMuestra, horarioResumido } from '../data/horario.js'
 import { PLANES, pesos, textoSesiones } from '../data/planes.js'
 
 // Enlaces externos: siempre en pestaña nueva y sin filtrar la página de origen.
@@ -83,11 +84,16 @@ export const GrillaPlanes = ({ claves, nivel }) => (
 
 export const TarjetaClase = ({ clase, nivel = 3 }) => {
   const Titulo = `h${nivel}`
+  const horario = horarioResumido(clase.slug)
   return (
     <article className="tarjeta">
       <p className="tarjeta__nivel">{clase.nivel}</p>
       <Titulo><Link to={`/clases/${clase.slug}`} className="enlace-tarjeta">{clase.nombre}</Link></Titulo>
       <p>{clase.resumen}</p>
+      <p className="tarjeta__horario">
+        {horario.length ? horario.map((linea) => <span key={linea}>{linea}</span>) : 'Horario a coordinar'}
+        {esDeMuestra(clase.slug) && <span>Por confirmar</span>}
+      </p>
     </article>
   )
 }

@@ -45,7 +45,7 @@ autorizado en `seguridad/politica.js`.
 ## Pendientes del negocio
 
 - [ ] Valores 2027: los de clases grupales vencen el 31-12-2026 (`planes.js`).
-- [ ] Confirmar el horario: viene de una publicación de septiembre de 2026 (`horario.js`). Falta el de senior +70.
+- [ ] Confirmar el horario: viene de una publicación de septiembre de 2026 (`horario.js`). El de senior +70 es de muestra (`DE_MUESTRA`).
 - [ ] Segunda persona del equipo (`equipo.js`).
 - [ ] Enlace a la app de reservas (`reservasOnline` en `negocio.js`) y correo de contacto.
 - [ ] Autorización de quienes aparecen en las fotos, tomadas de Instagram.
