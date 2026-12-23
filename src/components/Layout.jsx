@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Encabezado } from './Encabezado.jsx'
 import { PiePagina } from './PiePagina.jsx'
+import logoWhatsapp from '../assets/img/whatsapp.svg'
 import { enlaceWhatsapp } from '../data/negocio.js'
 
 // Al cambiar de página: vuelve arriba y lleva el foco al contenido, para que los
@@ -36,6 +37,7 @@ export const Layout = () => {
       <PiePagina />
       {conFlotante && (
         <a href={enlaceWhatsapp()} className="whatsapp-flotante" target="_blank" rel="noopener noreferrer">
+          <img src={logoWhatsapp} alt="" width={28} height={28} />
           WhatsApp<span className="solo-lectores"> (se abre en una pestaña nueva)</span>
         </a>
       )}
