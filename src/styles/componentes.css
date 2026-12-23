@@ -1,0 +1,854 @@
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 2px solid var(--boton-fondo);
+  border-radius: var(--radio);
+  font: 700 1rem/1.2 var(--font-texto);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton--principal {
+  background: var(--boton-fondo);
+  color: var(--boton-texto);
+}
+
+.boton--secundario {
+  border-color: var(--titulo);
+  background: transparent;
+  color: var(--titulo);
+}
+
+.boton:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.encabezado__barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--alto-encabezado);
+}
+
+.encabezado__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-right: auto;
+  color: var(--color-hueso);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.encabezado__marca img {
+  width: 52px;
+}
+
+.encabezado__nav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.encabezado__nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--color-hueso);
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.encabezado__nav a:hover,
+.encabezado__nav a.active {
+  color: var(--color-lima);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.encabezado__menu-boton {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .encabezado__menu-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    order: 3;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid var(--color-hueso);
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--color-hueso);
+    font: 700 1rem var(--font-texto);
+    cursor: pointer;
+  }
+
+  .encabezado__menu-icono,
+  .encabezado__menu-icono::before,
+  .encabezado__menu-icono::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    position: relative;
+  }
+
+  .encabezado__menu-icono::before,
+  .encabezado__menu-icono::after {
+    content: '';
+    position: absolute;
+  }
+
+  .encabezado__menu-icono::before { top: -6px; }
+  .encabezado__menu-icono::after { top: 6px; }
+
+  .encabezado__agenda {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  .encabezado__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 8px 8px 20px;
+    background: var(--color-grafito);
+    border-bottom: 2px solid var(--color-lavanda);
+  }
+
+  .encabezado__nav.es-abierto {
+    display: block;
+  }
+
+  .encabezado__nav ul {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .encabezado__barra {
+    gap: 10px;
+  }
+
+  .encabezado__marca span {
+    display: none;
+  }
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  position: relative;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.portada__texto {
+  padding-block: 40px;
+}
+
+.portada h1 {
+  font-size: clamp(3.25rem, 8.2vw, 7rem);
+  line-height: 0.98;
+}
+
+.portada h1 em {
+  display: block;
+  color: var(--color-lima);
+  font-style: normal;
+}
+
+.portada__bajada {
+  max-width: 46ch;
+  font-size: 1.1875rem;
+}
+
+.portada__foto {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.antetitulo {
+  margin-bottom: 12px;
+  color: var(--color-lavanda);
+  font-weight: 500;
+}
+
+/* El corte diagonal repite la inclinación del monograma. */
+@media (min-width: 900px) {
+  .portada {
+    min-height: min(780px, calc(100vh - var(--alto-encabezado)));
+  }
+
+  .portada__texto {
+    grid-area: 1 / 1;
+    z-index: 1;
+    padding-block: 64px;
+  }
+
+  .portada__texto > * {
+    max-width: 56%;
+  }
+
+  .portada__foto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44%;
+    height: 100%;
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* ---------- Secciones ---------- */
+
+.seccion {
+  padding: clamp(56px, 8vw, 104px) 0;
+}
+
+.seccion--pegada {
+  padding-top: 0;
+}
+
+.bajada {
+  max-width: 64ch;
+  font-size: 1.1875rem;
+}
+
+.cabecera {
+  padding: 28px 0 56px;
+}
+
+.cabecera > .contenedor > :last-child {
+  margin-bottom: 0;
+}
+
+.cuerpo {
+  padding-block: 56px 80px;
+}
+
+.cuerpo > section + section,
+.cuerpo > .agenda + section {
+  margin-top: 64px;
+}
+
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  color: var(--texto-suave);
+}
+
+.migas a {
+  color: inherit;
+}
+
+.migas li + li::before {
+  content: '/';
+  margin-right: 8px;
+}
+
+.foto {
+  width: 100%;
+  border-radius: var(--radio);
+}
+
+.foto--media {
+  max-width: 460px;
+  margin-top: 24px;
+}
+
+.partido {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+@media (min-width: 860px) {
+  .partido {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+  }
+}
+
+.pilares {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pilares li + li {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--linea);
+}
+
+.pilares p {
+  margin: 0;
+}
+
+.franja {
+  --fondo: var(--color-morado);
+  display: grid;
+}
+
+.franja img {
+  width: 100%;
+}
+
+.franja__texto {
+  align-self: center;
+  padding: 48px 20px;
+}
+
+.franja__texto p {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+@media (min-width: 860px) {
+  .franja {
+    grid-template-columns: minmax(0, min(50%, 680px)) 1fr;
+  }
+
+  .franja__texto {
+    max-width: 600px;
+    padding: 64px 40px;
+  }
+}
+
+/* Morado junto al pie grafito: la línea lavanda los separa (DESIGN.md, sección 2). */
+.cierre {
+  --fondo: var(--color-morado);
+  padding: clamp(56px, 8vw, 96px) 0;
+  border-bottom: 3px solid var(--color-lavanda);
+}
+
+.cierre p {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+/* ---------- Grillas y tarjetas ---------- */
+
+.grilla {
+  display: grid;
+  gap: 16px;
+  margin: 32px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grilla > li {
+  display: grid;
+}
+
+.grilla--clases {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+}
+
+.grilla--planes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+
+.contenedor--angosto .grilla--planes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.grilla--equipo {
+  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+
+.tarjeta {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+  margin: 0 0 8px;
+  color: var(--titulo);
+  font: 700 1.25rem/1.3 var(--font-texto);
+  text-transform: none;
+}
+
+.tarjeta > :last-child {
+  margin-bottom: 0;
+}
+
+.tarjeta__nivel {
+  margin-bottom: 10px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+/* Toda la tarjeta es clicable a través de su enlace principal. */
+.enlace-tarjeta {
+  color: inherit;
+  text-decoration: none;
+}
+
+.enlace-tarjeta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+:is(.tarjeta, .coach):hover .enlace-tarjeta {
+  color: var(--enlace);
+  text-decoration: underline;
+}
+
+.tarjeta:hover {
+  border-color: var(--enlace);
+}
+
+:is(.tarjeta, .coach):has(.enlace-tarjeta:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.enlace-tarjeta:focus-visible {
+  outline: none;
+}
+
+/* ---------- Planes ---------- */
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 2px solid var(--color-morado);
+  border-radius: var(--radio);
+}
+
+.plan h3 {
+  margin-bottom: 12px;
+}
+
+.plan p {
+  margin: 0;
+}
+
+.plan__precio {
+  color: var(--color-morado);
+  font: var(--peso-titular) 3.25rem/1 var(--font-titular);
+}
+
+.plan .plan__sesiones {
+  margin: 6px 0 12px;
+  font-weight: 700;
+}
+
+.plan--destacado {
+  background: var(--color-morado);
+  color: var(--color-hueso);
+}
+
+.plan--destacado .plan__precio {
+  color: var(--color-lima);
+}
+
+.plan .plan__etiqueta {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 2px 10px;
+  background: var(--color-lima);
+  color: var(--color-grafito);
+  font-weight: 700;
+}
+
+/* ---------- Equipo ---------- */
+
+.coach {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (min-width: 520px) {
+  .coach {
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+.coach img,
+.coach__silueta {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+.coach__silueta {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--color-morado);
+  color: var(--color-morado);
+  font: var(--peso-titular) 5rem/1 var(--font-titular);
+}
+
+.coach h2,
+.coach h3 {
+  margin: 0 0 4px;
+  color: var(--titulo);
+  font: 700 1.375rem/1.25 var(--font-texto);
+  text-transform: none;
+}
+
+.coach p {
+  margin: 0;
+}
+
+.coach .coach__cargo {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.perfil {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.perfil img {
+  width: 260px;
+  border-radius: var(--radio);
+}
+
+@media (min-width: 700px) {
+  .perfil {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+/* ---------- Listas ---------- */
+
+.lista {
+  padding-left: 1.2em;
+}
+
+.lista li + li {
+  margin-top: 8px;
+}
+
+.lista li::marker {
+  color: var(--enlace);
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  padding: 6px 14px;
+  border: 1px solid var(--color-morado);
+  border-radius: var(--radio);
+}
+
+/* ---------- Horarios ---------- */
+
+.semana {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 32px 20px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semana__dia h3 {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--color-morado);
+  color: var(--color-morado);
+}
+
+.semana__dia ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semana__dia li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-lavanda);
+}
+
+.semana__dia a {
+  display: block;
+  line-height: 1.35;
+}
+
+.semana__hora {
+  display: block;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.horario div,
+.contacto div {
+  display: grid;
+  gap: 2px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-lavanda);
+}
+
+@media (min-width: 560px) {
+  .horario div,
+  .contacto div {
+    grid-template-columns: 140px 1fr;
+  }
+}
+
+.horario dt,
+.contacto dt {
+  font-weight: 700;
+}
+
+.horario dd,
+.contacto dd {
+  margin: 0;
+}
+
+.contacto {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.contacto a {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Agenda ---------- */
+
+.agenda {
+  padding: clamp(20px, 4vw, 40px);
+  border: 2px solid var(--color-morado);
+  border-radius: var(--radio);
+}
+
+.agenda h2 {
+  font-size: 2rem;
+}
+
+.campo {
+  margin-bottom: 20px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.campo select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--color-morado);
+  border-radius: var(--radio);
+  background: var(--color-hueso);
+  color: var(--color-grafito);
+  font: 500 1rem var(--font-texto);
+}
+
+.agenda .boton {
+  margin-top: 8px;
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+
+.preguntas {
+  margin-bottom: 24px;
+  border-top: 2px solid var(--color-morado);
+}
+
+.preguntas details {
+  border-bottom: 1px solid var(--color-morado);
+}
+
+.preguntas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.preguntas summary::-webkit-details-marker {
+  display: none;
+}
+
+.preguntas summary::after {
+  content: '+';
+  flex: none;
+  color: var(--color-morado);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.preguntas details[open] summary::after {
+  content: '−';
+}
+
+.preguntas summary h3 {
+  margin: 0;
+}
+
+.preguntas details p {
+  margin: 0;
+  padding: 0 0 20px;
+}
+
+/* ---------- Mapa ---------- */
+
+.mapa {
+  overflow: hidden;
+  border: 2px solid var(--color-morado);
+  border-radius: var(--radio);
+  aspect-ratio: 16 / 10;
+}
+
+.mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.mapa--reposo {
+  padding: clamp(20px, 5vw, 40px);
+  aspect-ratio: auto;
+}
+
+/* ---------- Pie de página ---------- */
+
+.pie {
+  padding: 64px 0 88px;
+}
+
+.pie h2 {
+  font-size: 2rem;
+}
+
+.pie ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-hueso);
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: var(--color-lima);
+  text-decoration: underline;
+}
+
+.pie address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pie address span:not(.solo-lectores) {
+  color: var(--color-lavanda);
+}
+
+.pie__logo {
+  width: 170px;
+  margin-bottom: 24px;
+}
+
+.pie__grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 40px;
+}
+
+.pie__legal {
+  max-width: none;
+  margin-top: 32px;
+  margin-bottom: 0;
+  color: var(--color-lavanda);
+}
+
+/* ---------- WhatsApp flotante ---------- */
+
+.whatsapp-flotante {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 2px solid var(--color-lavanda);
+  border-radius: var(--radio);
+  background: var(--color-grafito);
+  color: var(--color-hueso);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.whatsapp-flotante:hover {
+  color: var(--color-lima);
+}

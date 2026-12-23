@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-server/
+.env*
+*.log
+.DS_Store
+.claude/
+
+# Material del sitio anterior (otro negocio): solo local.
+respaldo-sitio-original.tar.gz
+seo-unrincondelencuentro.md

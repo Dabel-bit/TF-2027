@@ -1,0 +1,189 @@
+/* Paleta "Voltaje" y tipografías de DESIGN.md. Las fuentes se sirven desde el propio sitio. */
+:root {
+  --color-morado: #3a1a5e;
+  --color-grafito: #141316;
+  --color-lima: #c9f24d;
+  --color-lavanda: #b79ae0;
+  --color-hueso: #f5f2ec;
+
+  /* Al activar el Web Project de Adobe Fonts, "abolition" toma los titulares sin más cambios
+     que autorizar Adobe en seguridad/politica.js (y pasar --peso-titular a 400). */
+  --font-titular: 'abolition', 'Big Shoulders Display', Impact, sans-serif;
+  --font-texto: 'Figtree', system-ui, sans-serif;
+  --peso-titular: 800;
+
+  /* Colores según el fondo: .oscuro los cambia todos a la vez. */
+  --fondo: var(--color-hueso);
+  --texto: var(--color-grafito);
+  --texto-suave: var(--color-grafito);
+  --titulo: var(--color-morado);
+  --enlace: var(--color-morado);
+  --linea: var(--color-morado);
+  --foco: var(--color-morado);
+  --boton-fondo: var(--color-morado);
+  --boton-texto: var(--color-hueso);
+
+  --radio: 6px;
+  --ancho: 1200px;
+  --ancho-angosto: 860px;
+  --alto-encabezado: 72px;
+}
+
+.oscuro {
+  --fondo: var(--color-grafito);
+  --texto: var(--color-hueso);
+  --texto-suave: var(--color-lavanda);
+  --titulo: var(--color-hueso);
+  --enlace: var(--color-lima);
+  --linea: var(--color-lavanda);
+  --foco: var(--color-lima);
+  --boton-fondo: var(--color-lima);
+  --boton-texto: var(--color-grafito);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-encabezado) + 16px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-hueso);
+  color: var(--color-grafito);
+  font-family: var(--font-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5em;
+  color: var(--titulo);
+  font-family: var(--font-titular);
+  font-weight: var(--peso-titular);
+  font-synthesis: none;
+  line-height: 1.04;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(2.125rem, 4.4vw, 3.25rem);
+}
+
+h3 {
+  margin: 0 0 0.4em;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+p,
+ul,
+ol,
+dl,
+address {
+  margin: 0 0 1em;
+}
+
+p,
+.lista {
+  max-width: 70ch;
+}
+
+address {
+  font-style: normal;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--enlace);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: min(100% - 40px, var(--ancho));
+  margin-inline: auto;
+}
+
+.contenedor--angosto {
+  width: min(100% - 40px, var(--ancho-angosto));
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 300;
+  padding: 12px 16px;
+  background: var(--color-lima);
+  color: var(--color-grafito);
+  font-weight: 700;
+}
+
+.saltar:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
