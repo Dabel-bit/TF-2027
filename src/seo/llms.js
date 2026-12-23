@@ -25,7 +25,8 @@ export const generarLlmsTxt = () => {
     `- WhatsApp y teléfono: ${NEGOCIO.telefono} (https://wa.me/${NEGOCIO.whatsapp})`,
     NEGOCIO.correo ? `- Correo: ${NEGOCIO.correo}` : null,
     `- Instagram: ${NEGOCIO.instagram}`,
-    `- Agendar una clase: ${SITE_URL}/agenda`,
+    `- Contratar packs o clases sueltas y reservar en línea: ${NEGOCIO.reservasOnline}`,
+    `- Cómo agendar: ${SITE_URL}/agenda`,
     '',
     '## Clases',
     ...clases.map((c) => {

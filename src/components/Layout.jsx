@@ -24,7 +24,7 @@ const useFocoAlNavegar = (mainRef) => {
 export const Layout = () => {
   const mainRef = useRef(null)
   useFocoAlNavegar(mainRef)
-  // En /agenda el botón principal ya es el de WhatsApp.
+  // /agenda ya tiene su propio botón de WhatsApp, con la clase elegida en el mensaje.
   const conFlotante = useLocation().pathname !== '/agenda'
 
   return (

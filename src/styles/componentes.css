@@ -694,13 +694,10 @@
 /* ---------- Agenda ---------- */
 
 .agenda {
+  margin: 24px 0;
   padding: clamp(20px, 4vw, 40px);
   border: 2px solid var(--color-morado);
   border-radius: var(--radio);
-}
-
-.agenda h2 {
-  font-size: 2rem;
 }
 
 .campo {

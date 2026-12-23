@@ -38,6 +38,6 @@ export const Contacto = () => (
         </div>
       </dl>
     </div>
-    <Cierre titulo="¿Ya sabes qué clase quieres?" texto="Elígela y te dejamos el mensaje listo para enviar." />
+    <Cierre titulo="¿Ya sabes qué clase quieres?" texto="Contrata tu pack o clase suelta y reserva tu horario en línea." />
   </>
 )

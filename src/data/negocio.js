@@ -35,9 +35,8 @@ export const NEGOCIO = {
   instagram: 'https://www.instagram.com/_transforma_.fit/',
   instagramUsuario: '@_transforma_.fit',
 
-  // Enlace a la plataforma donde se contratan los planes (la app de packs-clases.jpeg).
-  // Al completarlo aparece la opción "Reserva en línea" en /agenda. Pendiente.
-  reservasOnline: '',
+  // Plataforma donde se contratan los packs y clases sueltas (botón principal de /agenda y /valores).
+  reservasOnline: 'https://gymhub.site/gym/transformafit',
 }
 
 export const direccionCompleta = () => {

@@ -73,7 +73,7 @@ export const categoriasPreguntas = [
     preguntas: [
       {
         pregunta: '¿Cómo agendo una clase?',
-        respuesta: `Elige tu clase en la página "Agenda tu clase" y envíanos el mensaje por WhatsApp al ${NEGOCIO.telefono}. También puedes escribirnos por Instagram a ${NEGOCIO.instagramUsuario}.`,
+        respuesta: `En línea, en GymHub (${NEGOCIO.reservasOnline}): entras con tu teléfono, contratas un pack o una clase suelta y reservas tu horario. Si tienes dudas, escríbenos por WhatsApp al ${NEGOCIO.telefono}.`,
         enlace: '/agenda',
       },
       {

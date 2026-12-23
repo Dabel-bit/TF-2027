@@ -46,6 +46,7 @@ const gimnasio = () => {
       url: absoluta('/agenda'),
       availableLanguage: 'es',
     },
+    potentialAction: { '@type': 'ReserveAction', name: 'Reservar una clase', target: NEGOCIO.reservasOnline },
     areaServed: { '@type': 'City', name: 'Santiago' },
     knowsAbout: [
       'Entrenamiento funcional', 'Crossfit para principiantes', 'Entrenamiento de fuerza',

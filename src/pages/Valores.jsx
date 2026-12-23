@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Seo } from '../components/Seo.jsx'
-import { CabeceraPagina, Cierre, GrillaPlanes } from '../components/Comunes.jsx'
+import { CabeceraPagina, Cierre, EnlaceExterno, GrillaPlanes } from '../components/Comunes.jsx'
+import { NEGOCIO } from '../data/negocio.js'
 import { PLANES, VIGENCIA_GRUPALES, clavesDe, desde, pesos } from '../data/planes.js'
 import { catalogoPrecios, migas } from '../seo/esquemas.js'
 
@@ -16,6 +17,9 @@ export const Valores = () => (
     />
     <CabeceraPagina items={ITEMS} titulo="Valores">
       <p className="bajada">Elige cuántas veces quieres entrenar. Tu plan dura 30 días desde tu primer entrenamiento agendado.</p>
+      <div className="acciones">
+        <EnlaceExterno href={NEGOCIO.reservasOnline} className="boton boton--principal">Contratar en GymHub</EnlaceExterno>
+      </div>
     </CabeceraPagina>
     <div className="contenedor cuerpo">
       <section>

@@ -27,7 +27,7 @@ El navegador pedirá aceptar el certificado autofirmado de `localhost` la primer
 
 | Qué | Archivo |
 |---|---|
-| Nombre, dirección, teléfono, WhatsApp, Instagram | `src/data/negocio.js` |
+| Nombre, dirección, teléfono, WhatsApp, Instagram, enlace de reservas (GymHub) | `src/data/negocio.js` |
 | Valores y packs | `src/data/planes.js` |
 | Horario semanal | `src/data/horario.js` |
 | Clases (textos, nivel, planes, preguntas) | `src/data/clases.js` |
@@ -47,7 +47,7 @@ autorizado en `seguridad/politica.js`.
 - [ ] Valores 2027: los de clases grupales vencen el 31-12-2026 (`planes.js`).
 - [ ] Confirmar el horario: viene de una publicación de septiembre de 2026 (`horario.js`). El de senior +70 es de muestra (`DE_MUESTRA`).
 - [ ] Segunda persona del equipo (`equipo.js`).
-- [ ] Enlace a la app de reservas (`reservasOnline` en `negocio.js`) y correo de contacto.
+- [ ] Correo de contacto (`negocio.js`).
 - [ ] Autorización de quienes aparecen en las fotos, tomadas de Instagram.
 - [ ] Archivo original del logo, idealmente SVG: el actual se extrajo de una imagen de Instagram.
 - [ ] Adobe Fonts para Abolition; mientras tanto se usa Big Shoulders Display 800.
